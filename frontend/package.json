@@ -1,0 +1,23 @@
+{
+  "name": "ccc-sandbox-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "shell",
+    "shared",
+    "forage"
+  ],
+  "scripts": {
+    "start:shell": "npm --prefix shell run dev",
+    "build:shell": "npm --prefix shell run build",
+    "build:forage": "npm --prefix forage/frontend run build",
+    "build:all": "npm run build:shell && npm run build:forage",
+    "start": "npm run start:shell"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.33.0",
+    "eslint": "^9.33.0",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.3.0"
+  }
+}

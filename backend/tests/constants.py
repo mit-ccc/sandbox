@@ -1,0 +1,30 @@
+"""Common constants for tests."""
+
+AUDIO = "audio"
+TEST_BOOLEAN = False
+TEST_CATEGORY = "main_prompt"
+TEST_COLOR = "#000000"
+TEST_CORTICO_ID = 1
+TEST_DESCRIPTION = "Test description."
+TEST_EMAIL = "alice@example.com"
+TEST_ESTIMATED_TIME_MINS = 10
+TEST_GUIDE_TYPE = "cortico"
+TEST_GUIDE_STATUS = "draft"
+TEST_MS_FROM_CONVO_START = 100
+TEST_MS_FROM_CONVO_END = TEST_MS_FROM_CONVO_START + 100
+TEST_NAME = "Test Name"
+TEST_OBJECTIVE = "Test objective."
+TEST_OPERATION = "read"
+TEST_ORDER_INDEX = 1
+TEST_PROMPT = "Test prompt?"
+TEST_PROMPT_TYPE = "question"
+TEST_RECORDING_PLATFORM = "zoom"
+TEST_RESOURCE = "collection"
+TEST_ROLE_NAME = "admin"
+TEST_TITLE = "Test Title"
+TEST_TRANSCRIPT = {"words": "This is a test transcript."}
+TEST_TOOL_STATUS = "green"
+TEST_TYPE = "structural"
+TEST_VISIBILITY = "public"
+TEST_VOICE_MODEL = "Test model"
+TEST_VOICE_MODEL_IDENTIFIER = "Test identifier"

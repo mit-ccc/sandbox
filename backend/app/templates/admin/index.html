@@ -1,0 +1,182 @@
+{% extends 'admin/master.html' %} {% block body %}
+<style>
+  .btn-forage-purple {
+    color: #514e78;
+    border: 1px solid #514e78;
+    background-color: transparent;
+  }
+  .btn-forage-purple:hover {
+    color: #fff;
+    background-color: #514e78;
+    border-color: #514e78;
+  }
+</style>
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <h1>Welcome to CCC Sandbox Admin</h1>
+      <p class="lead">
+        Manage users and organizations using the navigation menu above.
+      </p>
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card border-primary mb-3">
+            <div class="card-header bg-primary text-white">
+              <h5 class="card-title mb-0">Users</h5>
+            </div>
+            <div class="card-body">
+              <p class="card-text">Manage users and their projects.</p>
+              <a
+                href="{{ url_for('account.index_view') }}"
+                class="btn btn-outline-primary"
+                >Manage Users</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-primary mb-3">
+            <div class="card-header bg-primary text-white">
+              <h5 class="card-title mb-0">Organizations</h5>
+            </div>
+            <div class="card-body">
+              <p class="card-text">Manage organizations and their tools.</p>
+              <a
+                href="{{ url_for('organization.index_view') }}"
+                class="btn btn-outline-primary"
+                >Manage Organizations</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-primary mb-3">
+            <div class="card-header bg-primary text-white">
+              <h5 class="card-title mb-0">Tools</h5>
+            </div>
+            <div class="card-body">
+              <p class="card-text">Manage tools and their status.</p>
+              <a
+                href="{{ url_for('tool.index_view') }}"
+                class="btn btn-outline-primary"
+                >Manage Tools</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-12">
+          <h2>Forage</h2>
+        </div>
+        <div class="col-md-4">
+          <div
+            class="card mb-3"
+            style="border-color: #514e78; border: 1px solid #514e78"
+          >
+            <div
+              class="card-header text-white"
+              style="background-color: #514e78"
+            >
+              <h5 class="card-title mb-0">Sync Public Conversations</h5>
+            </div>
+            <div class="card-body">
+              <p class="card-text">Reprocess the public corpus.</p>
+              <button
+                id="sync-public-btn"
+                class="btn btn-forage-purple"
+                onclick="syncPublicConversations()"
+              >
+                Sync Public Conversations
+              </button>
+              <p id="sync-public-msg" class="mt-2 mb-0 small"></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div
+            class="card mb-3"
+            style="border-color: #514e78; border: 1px solid #514e78"
+          >
+            <div
+              class="card-header text-white"
+              style="background-color: #514e78"
+            >
+              <h5 class="card-title mb-0">Resync All Corpora</h5>
+            </div>
+            <div class="card-body">
+              <p class="card-text">Reprocess all Forage corpora.</p>
+              <button
+                id="resync-btn"
+                class="btn btn-forage-purple"
+                onclick="resyncAllCorpora()"
+              >
+                Resync All Corpora
+              </button>
+              <p id="resync-msg" class="mt-2 mb-0 small"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function syncPublicConversations() {
+    var btn = document.getElementById("sync-public-btn");
+    var msg = document.getElementById("sync-public-msg");
+    btn.disabled = true;
+    btn.textContent = "Syncing...";
+    msg.textContent = "";
+    fetch("/api/forage/sync_public_conversations")
+      .then(function (r) {
+        return r.json().then(function (d) {
+          return { ok: r.ok, data: d };
+        });
+      })
+      .then(function (res) {
+        msg.className =
+          "mt-2 mb-0 small text-" + (res.ok ? "success" : "danger");
+        msg.textContent = res.data.message || res.data.error;
+        btn.disabled = false;
+        btn.textContent = "Sync Public Conversations";
+      })
+      .catch(function (e) {
+        msg.className = "mt-2 mb-0 small text-danger";
+        msg.textContent = "Request failed: " + e;
+        btn.disabled = false;
+        btn.textContent = "Sync Public Conversations";
+      });
+  }
+
+  function resyncAllCorpora() {
+    var btn = document.getElementById("resync-btn");
+    var msg = document.getElementById("resync-msg");
+    btn.disabled = true;
+    btn.textContent = "Enqueuing...";
+    msg.textContent = "";
+    fetch("/api/forage/resync_all_corpora")
+      .then(function (r) {
+        return r.json().then(function (d) {
+          return { ok: r.ok, data: d };
+        });
+      })
+      .then(function (res) {
+        msg.className =
+          "mt-2 mb-0 small text-" + (res.ok ? "success" : "danger");
+        msg.textContent = res.data.message || res.data.error;
+        btn.disabled = false;
+        btn.textContent = "Resync All Corpora";
+      })
+      .catch(function (e) {
+        msg.className = "mt-2 mb-0 small text-danger";
+        msg.textContent = "Request failed: " + e;
+        btn.disabled = false;
+        btn.textContent = "Resync All Corpora";
+      });
+  }
+</script>
+{% endblock %}

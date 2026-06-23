@@ -1,0 +1,45 @@
+repos:
+  # --- Python: ruff ---
+  - repo: https://github.com/charliermarsh/ruff-pre-commit
+    rev: v0.15.10
+    hooks:
+      - id: ruff
+        name: Ruff Backend
+
+  # --- Python: mypy ---
+  - repo: local
+    hooks:
+      - id: mypy
+        name: MyPy Backend
+        entry: bash -c 'cd backend && python -m mypy . --install-types --non-interactive --ignore-missing-imports'
+        language: system
+        types: [python]
+        files: ^backend/.*\.py$
+        pass_filenames: false
+        require_serial: true
+
+  # --- JavaScript: prettier ---
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v4.0.0-alpha.8
+    hooks:
+      - id: prettier
+
+  # --- JavaScript: eslint ---
+  - repo: local
+    hooks:
+      - id: eslint-frontend
+        name: ESLint Frontend Projects
+        entry: ./scripts/run-eslint.sh
+        language: system
+        files: ^frontend/.*\.(js|jsx|ts|tsx)$
+        pass_filenames: false
+
+  # --- Python: pytest ---
+  - repo: local
+    hooks:
+      - id: pytest
+        name: Run pytest on backend/tests (Docker)
+        entry: bash -c 'docker build --target test -t myapp-test . && docker run --rm myapp-test python -m pytest'
+        language: system
+        files: ^(Dockerfile|backend/pyproject\.toml|backend/requirements.*\.txt|backend/.*\.py)$
+        pass_filenames: false

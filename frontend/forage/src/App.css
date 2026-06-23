@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* App Container - Streamlit-like */
+.app {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  font-family:
+    "Roboto",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.app-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+/* Title Section - Streamlit-like */
+.title-section {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.title-image {
+  max-width: 1200px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 20px;
+  display: block;
+  object-fit: cover; /* fills the box, crops excess */
+  object-position: center; /* crop from center */
+}
+
+.title-section h1 {
+  color: #333;
+  font-size: 2.5rem;
+  font-variant: small-caps;
+  margin: 0;
+  font-weight: 600;
+  font-family:
+    Futura,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Roboto",
+    sans-serif;
+}
+
+/* Analysis Content Styles */
+.analysis-content h1,
+.analysis-content h2,
+.analysis-content h3 {
+  color: #333;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.analysis-content p {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.analysis-content ul,
+.analysis-content ol {
+  margin-bottom: 15px;
+  padding-left: 20px;
+}
+
+.analysis-content li {
+  margin-bottom: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app {
+    padding: 10px;
+  }
+
+  .title-section h1 {
+    font-size: 2rem;
+  }
+
+  .MuiGrid-container {
+    margin: 0 !important;
+  }
+
+  .MuiGrid-item {
+    padding: 8px !important;
+  }
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Scrollbar Styling */
+.MuiBox-root::-webkit-scrollbar {
+  width: 8px;
+}
+
+.MuiBox-root::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.MuiBox-root::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.MuiBox-root::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

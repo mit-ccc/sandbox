@@ -1,0 +1,28 @@
+# Ignore node_modules everywhere
+**/node_modules
+node_modules
+
+# Ignore build outputs
+**/dist
+frontend/shell/dist
+frontend/forage/dist
+
+# Ignore git
+.git
+.gitignore
+
+# Ignore Python stuff (if you want)
+**/__pycache__
+**/*.pyc
+venv
+.pytest_cache
+htmlcov
+
+# Ignore logs
+logs
+*.log
+
+# Ignore lock files from your local machine
+# (keep package-lock.json, but you might want to exclude shell/forage specific ones)
+frontend/shell/package-lock.json
+frontend/forage/package-lock.json

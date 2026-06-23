@@ -1,0 +1,82 @@
+services:
+  db:
+    image: postgres:17
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=sandbox
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: sandbox-dev
+    volumes:
+      # Mount backend code for live development
+      - ./backend:/sandbox:delegated
+      # AWS credentials
+      - ~/.aws:/root/.aws:ro
+    ports:
+      - "5001:5000"
+    environment:
+      - FLASK_APP=app
+      - FLASK_ENV=development
+      - DATABASE_URL=postgresql://user:password@db:5432/sandbox
+      - SECRET_KEY=your-secure-secret-key
+      - SECURITY_PASSWORD_SALT=your-secure-salt
+      - AWS_PROFILE=default
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_REGION=us-east-1
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - db
+
+  redis:
+    image: redis:7.0
+    command: redis-server
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # Consolidating Celery Dev workers (Shared configuration)
+  celery-worker-interactive: &celery-dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: sandbox-prod
+    volumes:
+      - ./backend:/sandbox:delegated
+      - ~/.aws:/home/appuser/.aws:ro
+    environment:
+      - FLASK_APP=app
+      - FLASK_ENV=development
+      - DATABASE_URL=postgresql://user:password@db:5432/sandbox
+      - SECRET_KEY=your-secure-secret-key
+      - SECURITY_PASSWORD_SALT=your-secure-salt
+      - AWS_PROFILE=default
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_REGION=us-east-1
+      - REDIS_URL=redis://redis:6379
+      - PRELOAD_EMBEDDINGS=true
+    depends_on:
+      - db
+      - redis
+    command: celery -A app.celery.celery_app worker -Q interactive --concurrency=4 --loglevel=info
+
+  celery-worker-background:
+    <<: *celery-dev
+    command: celery -A app.celery.celery_app worker -Q background --concurrency=8 --loglevel=info
+
+  celery-beat:
+    <<: *celery-dev
+    command: celery -A app.celery.celery_app beat --loglevel=info
+
+volumes:
+  postgres_data:
+  redis_data:
+  static_files:

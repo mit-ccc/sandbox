@@ -1,0 +1,89 @@
+
+---
+
+Narrative Analysis Schema
+
+Overview:
+
+Narrative analysis is a qualitative research approach that studies how
+individuals or groups use stories to make sense of experiences, convey
+meaning, construct identity, and interact within social and cultural
+contexts. Rather than simply analyzing what is said, narrative
+analysis deeply examines how stories are structured, told, and
+understood.
+
+Key Points of Narrative Analysis:
+
+- Focus on Stories: Examines narratives—personal experiences, memories,
+anecdotes, or collective stories—as data.
+- Meaning-making: Highlights how storytelling organizes and gives
+coherence to experiences, emotions, values, and events.  Identity
+- Construction: Explores how narrators position themselves and others
+through storytelling, shaping their identities and social roles.
+- Contextual Understanding: Considers how narratives are shaped by
+social, cultural, historical, and situational contexts.  Social
+- Interaction: Studies how stories influence interactions, build
+relationships, and facilitate collective understanding.
+
+Examples of Narrative Analysis Questions:
+
+- How does someone tell a story about overcoming a personal challenge?
+- What identities or social roles does the storyteller adopt?
+- How do stories reflect or challenge dominant cultural norms?
+
+Applications:
+
+- Understanding individual experiences (trauma, resilience, identity).
+- Community dialogue and civic engagement.
+- Examining cultural norms and stereotypes through collective narratives.
+
+
+
+
+Narrative Analysis Framework: Core Elements
+
+This framework outlines the core elements of narrative analysis, grounded in narrative theory (particularly Jerome Bruner’s work). It is designed to help identify how stories create meaning, construct identity, and reflect cultural context. This format is suitable for both manual and AI-assisted analysis.
+
+Minimally Viable Schema
+
+Element:  Characters 
+Definition:  The people or figures involved in the narrative, including the narrator.
+Guiding Questions:  Who is telling the story? Who are the other key figures mentioned?
+
+Element: Setting
+Definition:  The time, place, and contextual backdrop of the narrative.
+Guiding Questions:  When and where does the story take place? What social, political or cultural context is implied?
+
+Element:  Plot / Sequence of Events
+Definition:  The structure and order of events that shape the story.
+Guiding Questions:  What happened first? What events followed? What is the climax or turning point?
+
+Element:  Conflict / Tension
+Definition:  The challenge, obstacle, or tension the narrator or others face.
+Guiding Questions:  What is the central issue or problem in the story?
+
+Element:  Resolution / Outcome
+Definition:  How the narrative ends or what outcome is shared.
+Guiding Questions:  How does the story conclude? What was resolved or left open?
+
+Element:  Meaning-Making
+Definition:  The message, insight, or interpretation the narrator communicates.
+Guiding Questions:  What lesson, belief, or value is conveyed? How does the narrator interpret events?
+
+Element:  Identity Positioning
+Definition:  How the narrator presents themselves and others within the story.
+Guiding Questions:  What role is the narrator playing (e.g., victim, agent, observer)?
+
+Element:  Emotional Tone
+Definition:  The emotions expressed or implied throughout the story.
+Guiding Questions:  What feelings are evident—hope, anger, pride, fear?
+
+Element: Cultural References
+Definition:  Norms, values, assumptions, or shared knowledge reflected in the story.
+Guiding Questions:  What cultural signals, references, or social norms are present or challenged?
+
+Element:  Narrative Function
+Definition:  The purpose the story serves in the broader conversation or setting.
+Guiding Questions:  Why is this story being told? To explain, justify, mobilize, connect?
+
+---
