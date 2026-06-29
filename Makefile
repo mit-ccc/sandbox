@@ -1,3 +1,5 @@
+export AWS_DEFAULT_REGION=us-east-1
+
 DEPLOY_ECR=411833189048.dkr.ecr.us-east-1.amazonaws.com
 CLUSTER_NAME=sandbox-cluster
 SERVICE_NAME=sandbox
